@@ -1,0 +1,24 @@
+name: Miniatury zdjęć
+on:
+  schedule:
+    - cron: "23 * * * *"   # co godzinę – nowe oferty i zamówienia
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: miniatury, cancel-in-progress: false }
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pillow==11.0.0
+      - run: python scripts/miniatury.py
+      - name: Zapisz nowe miniatury
+        run: |
+          git add img
+          if git diff --cached --quiet; then echo "bez zmian"; exit 0; fi
+          git -c user.name="miniatury" -c user.email="actions@users.noreply.github.com" commit -m "Nowe miniatury zdjęć"
+          git push
