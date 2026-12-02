@@ -105,7 +105,7 @@ footer p{margin:0 0 10px}
     return f.format(d);
   }
   function dateOnly(iso){return iso?new Intl.DateTimeFormat("pl-PL",{timeZone:TZ,day:"numeric",month:"numeric",year:"numeric"}).format(new Date(iso)):"";}
-  function img(p){return p.img&&/^https:\/\/a\.allegroimg\.com\//.test(p.img)?'<img class="thumb" alt="" loading="lazy" src="'+esc(p.img.replace("/original/","/s128/"))+'" onerror="this.removeAttribute(\'src\')">':'<span class="thumb"></span>';}
+  function img(p){return p.img&&/^https:\/\/a\.allegroimg\.com\//.test(p.img)?'<img class="thumb" alt="" loading="lazy" src="'+esc(p.img)+'" onerror="this.removeAttribute(\'src\')">':'<span class="thumb"></span>';}
   function prods(list){return '<div class="prods">'+(list||[]).map(function(p){return '<div class="prod">'+img(p)+'<div><div class="nm">'+esc(p.name)+'</div><div class="q">'+esc(p.qty)+' szt.</div></div></div>';}).join("")+'</div>';}
   function bar(i,labels){
     var b="",l="";for(var k=0;k<5;k++){b+='<i class="'+(k<i||(k===i&&i===4)?"done":k===i?"now":"")+'"></i>';l+='<span class="'+(k===i?"cur":"")+'">'+esc(labels[k])+'</span>';}
