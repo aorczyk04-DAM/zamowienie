@@ -140,7 +140,7 @@ footer p{margin:0 0 10px}
     }
     h+=prods(s.products);
     h+='<div class="card status"><div class="lbl">Status</div><div class="big">'+esc(big)+'</div>'+(sub?'<div class="sub">'+esc(sub)+'</div>':"")+(parcels?"":bar(st,labels))+'</div>';
-    if(s.notice&&s.notice.kind==="delay") h+='<div class="note warn">Termin dostawy wydłużył się o około '+esc(s.notice.days)+' '+(s.notice.days===1?"dzień":"dni")+'. Nowa przewidywana dostawa: '+esc(dayTxt(s.notice.eta))+'. Przepraszam za opóźnienie.</div>';
+    if(s.notice&&s.notice.kind==="delay") h+='<div class="note warn"><b>Zmiana terminu dostawy.</b> Paczka dotrze najpóźniej: '+esc(dayTxt(s.notice.eta))+' – możliwe, że szybciej. Gdy dostanę nowe informacje od przewoźnika, od razu pojawią się na tej stronie. Przepraszam za utrudnienie.</div>';
     if(s.notice&&s.notice.kind==="point_change"&&s.point) h+='<div class="note info">Paczka jedzie do innego punktu niż wybrany w zamówieniu: '+esc(s.point.name||"")+(s.point.city?", "+esc(s.point.city):"")+'. Kod odbioru przyjdzie, gdy paczka będzie na miejscu.</div>';
     if(st===3&&!parcels) h+='<div class="note ok">Kod odbioru wysłałem e-mailem (widać go też w wiadomościach na Allegro). Nie widzisz go? Sprawdź foldery Oferty i Spam albo napisz do mnie na Allegro.</div>';
     if(parcels){
