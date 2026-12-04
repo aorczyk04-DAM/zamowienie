@@ -41,6 +41,7 @@ main{max-width:560px;margin:0 auto;padding:18px max(18px,env(safe-area-inset-lef
 .barl{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:6px;font-size:10.5px;color:var(--muted);line-height:1.2}
 .barl .cur{color:var(--ink);font-weight:700}
 .note{border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.45}
+.nbtn{display:inline-block;margin-top:10px;padding:9px 14px;border-radius:10px;background:#174634;color:#fff;text-decoration:none;font-weight:600}
 .note.ok,.note.info{background:var(--accent-soft);border:1px solid var(--accent-line);color:#174634}
 .note.warn{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink)}
 .pt{font-weight:700;margin-top:8px}
@@ -150,7 +151,8 @@ footer p{margin:0 0 10px}
       });
     }
     if(st<4) h+= s.point?pointCard(s.point,parcels?null:s.deadline):(s.courier?'<div class="card"><h2>Dostawa</h2><div class="pt">Kurier – pod adres z zamówienia</div></div>':"");
-    else h+='<div class="note ok">Jeśli wszystko jest w porządku, będę wdzięczny za ocenę na Allegro. A jeśli coś jest nie tak – proszę o wiadomość, pomogę od razu.</div>';
+    else h+='<div class="note ok">Jeśli wszystko jest w porządku i zakup spełnia Twoje oczekiwania, będę bardzo wdzięczny za wystawienie opinii na Allegro.<br><a class="nbtn" href="https://allegro.pl/moje-allegro/zakupy/kupione" target="_blank" rel="noopener">Wystaw opinię w Moich zakupach</a></div>'
+        +'<div class="note info">Jeżeli coś nie spełnia Twoich oczekiwań lub pojawił się jakikolwiek problem, napisz do mnie przez wiadomości na Allegro (Moje zakupy → to zamówienie → „Napisz do sprzedającego”). Z przyjemnością pomogę i postaram się jak najszybciej znaleźć satysfakcjonujące rozwiązanie.</div>';
     if(s.history&&s.history.length) h+='<div class="card"><h2>Historia</h2><ul class="tl">'+s.history.map(function(e){return '<li><b>'+esc(e.text)+'</b>'+(e.at?'<time>'+esc(when(e.at))+'</time>':"")+'</li>';}).join("")+'</ul></div>';
     app.innerHTML=h;
   }
